@@ -1,20 +1,10 @@
-
+import { UsersIcon } from "lucide-react";
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { SearchIcon, UsersIcon } from "lucide-react";
-
 import { EmptyState } from "@/components/shared/empty-state";
-import { FilterForm } from "@/components/shared/filter-form";
 import { PageHeader } from "@/components/shared/page-header";
 import { PaginationNav } from "@/components/shared/pagination-nav";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-    NativeSelect,
-    NativeSelectOption,
-} from "@/components/ui/native-select";
+import { AdminUserFiltersForm } from "@/features/users/components/admin-user-filters-form";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
     Table,
@@ -24,8 +14,6 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
-
-import { Role } from "@/generated/prisma/enums";
 import {
     parseUserFilters,
     userFilterParams,
@@ -68,54 +56,7 @@ async function Users({
     return (
         <>
 
-            <FilterForm
-                key={`${filters.q}|${filters.role}`}
-                pathname="/admin/users"
-                defaults={{ role: "ALL" }}
-                className="flex flex-wrap items-end gap-3"
-            >
-
-                <div className="grid min-w-56 flex-1 gap-1.5 sm:max-w-sm">
-                    <Label htmlFor="user-q">
-                        Họ tên, email hoặc mã số
-                    </Label>
-                    <Input
-                        id="user-q"
-                        name="q"
-                        type="search"
-                        defaultValue={filters.q}
-                        maxLength={100}
-                    />
-                </div>
-
-                <div className="grid gap-1.5">
-                    <Label htmlFor="user-role">Vai trò</Label>
-
-                    <NativeSelect
-                        id="user-role"
-                        name="role"
-                        defaultValue={filters.role}
-                    >
-                        <NativeSelectOption value="ALL">
-                            Tất cả
-                        </NativeSelectOption>
-
-                        {Object.values(Role).map((role) => (
-                            <NativeSelectOption
-                                key={role}
-                                value={role}
-                            >
-                                {ROLE_LABEL[role]}
-                            </NativeSelectOption>
-                        ))}
-                    </NativeSelect>
-                </div>
-
-                <Button type="submit" variant="outline">
-                    <SearchIcon aria-hidden="true" />
-                    Lọc
-                </Button>
-            </FilterForm>
+            <AdminUserFiltersForm />
 
             {users.length === 0 ? (
                 <div className="mt-6">
