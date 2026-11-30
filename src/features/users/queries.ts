@@ -15,10 +15,17 @@ export async function listUsers(
 ) {
     await requireRole("ADMIN");
 
+
+    const escapedQuery = filters.q.replace(
+        /[\\%_]/g,
+        "\\$&"
+    );
+
     const contains = {
-        contains: filters.q,
+        contains: escapedQuery,
         mode: "insensitive",
     } as const;
+
 
     const where: Prisma.UserWhereInput = {
         ...(filters.role !== "ALL"

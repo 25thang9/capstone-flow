@@ -67,11 +67,14 @@ async function Users({
 
     return (
         <>
+
             <FilterForm
+                key={`${filters.q}|${filters.role}`}
                 pathname="/admin/users"
                 defaults={{ role: "ALL" }}
                 className="flex flex-wrap items-end gap-3"
             >
+
                 <div className="grid min-w-56 flex-1 gap-1.5 sm:max-w-sm">
                     <Label htmlFor="user-q">
                         Họ tên, email hoặc mã số
