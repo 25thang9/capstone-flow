@@ -77,3 +77,5 @@ tests/                 unit/ · component/
 - [x] **Giai đoạn 3** – Trang chủ công khai và hiện danh sách đề tài, bộ môn
 - [x] **Giai đoạn 4** – Kho đề tài: tìm kiếm, lọc, phân trang
 - [x] **Giai đoạn 5** – Chi tiết đề tài
+- [x] **Giai đoạn 6a** – Sinh viên gửi đăng ký: kiểm tra quyền, đề tài còn nhận/còn chỗ, chặn đăng ký trùng; MSSV, lớp và số điện thoại được kiểm tra bằng Zod. Đã triển khai trên nhánh phát triển, chưa merge.
+- [ ] **Giai đoạn 6b** – Trang `/my-registrations` để theo dõi phản hồi và thao tác rút đăng ký.

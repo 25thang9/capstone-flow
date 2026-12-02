@@ -37,7 +37,7 @@ Nhật ký ghi nhận quá trình sử dụng AI trong việc phát triển và 
 
 | Ngày | Công cụ | Việc nhờ AI | Prompt (tóm tắt) | Kết quả dùng thế nào | Đã tự kiểm chứng / sửa gì | Commit/PR |
 |---|---|---|---|---|---|---|
-| YYYY-MM-DD | — | — | — | — | — | — |
+| 2026-12-02 | Copilot | Hỗ trợ hoàn thiện luồng sinh viên gửi đăng ký đề tài, cập nhật nội dung tài khoản đang dùng và hướng dẫn cho lời nhắn; yêu cầu lớp và số điện thoại bắt buộc. | "Đối chiếu bản tham chiếu, cung cấp code gửi đăng ký đề tài có phân quyền và validate; cập nhật giao diện theo ảnh, bắt buộc lớp/số điện thoại và ghi lại thay đổi." | AI cung cấp mẫu schema Zod, Server Action và form; sau đó cập nhật `src/features/topics/components/topic-registration-box.tsx` để hiện tên/email tài khoản, `src/features/registrations/components/registration-form.tsx` để hiện hướng dẫn lời nhắn và đánh dấu lớp/số điện thoại bắt buộc; cập nhật `src/features/registrations/schema.ts` để kiểm tra hai trường ở server. Thêm test schema và component tại `tests/unit/registration-schema.test.ts` và `tests/component/topic-registration-box.test.tsx`. | `npm run lint` đạt; `npx vitest run` đạt 113/113 tests. `npm run typecheck` chưa đạt do Prisma Client sinh ra chưa có `institutionCode`, gây lỗi ở phần quản lý người dùng (`src/app/admin/users/page.tsx`, `src/features/users/queries.ts`); chưa chạy build/E2E hoặc xác minh thao tác với database. | Chưa tạo commit/PR; dự kiến đẩy lên nhánh `dang-nguyen`. |
 
 ### Tự đánh giá cuối bài
 
