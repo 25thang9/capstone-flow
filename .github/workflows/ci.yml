@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, typecheck, test & build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: capstoneflow_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/capstoneflow_ci
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/capstoneflow_ci
+      BETTER_AUTH_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
+      BETTER_AUTH_URL: http://localhost:3000
+      SEED_PASSWORD: ci-demo-password
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Cài dependencies và sinh Prisma Client
+        run: npm ci
+
+      - name: Kiểm tra ESLint
+        run: npm run lint
+
+      - name: Kiểm tra TypeScript
+        run: npm run typecheck
+
+      - name: Chạy Unit và Component Test
+        run: npx vitest run
+
+      - name: Áp dụng Prisma migrations trên CI database
+        run: npx prisma migrate deploy
+
+      - name: Build production
+        run: npm run build
