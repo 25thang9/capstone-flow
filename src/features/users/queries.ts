@@ -7,6 +7,7 @@ import { paginate } from "@/lib/pagination";
 import { prisma } from "@/lib/prisma";
 
 import type { UserFilters } from "./filters";
+import { findUserIdsByVietnameseName } from "./vietnamese-search";
 
 /** Danh sách người dùng dành cho quản trị khoa. */
 export async function listUsers(
@@ -26,6 +27,9 @@ export async function listUsers(
         mode: "insensitive",
     } as const;
 
+    const matchedNameIds = filters.q
+        ? await findUserIdsByVietnameseName(filters.q)
+        : [];
 
     const where: Prisma.UserWhereInput = {
         ...(filters.role !== "ALL"
@@ -39,6 +43,9 @@ export async function listUsers(
                     { name: contains },
                     { email: contains },
                     { institutionCode: contains },
+                    ...(matchedNameIds.length > 0
+                        ? [{ id: { in: matchedNameIds } }]
+                        : []),
                 ],
 
             }
