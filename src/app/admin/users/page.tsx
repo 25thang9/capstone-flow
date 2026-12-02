@@ -22,8 +22,6 @@ import { listUsers } from "@/features/users/queries";
 import { requireRole } from "@/lib/dal";
 import { ROLE_LABEL } from "@/lib/roles";
 import { formatDate } from "@/lib/text";
-import { updateInstitutionCodeAction } from "@/features/users/actions";
-import { InstitutionCodeForm } from "@/features/users/components/institution-code-form";
 
 export const metadata: Metadata = {
     title: "Người dùng",
@@ -98,18 +96,7 @@ async function Users({
                                     </TableCell>
 
                                     <TableCell>
-                                        {user.role === "ADMIN" ? (
-                                            <span className="text-sm text-muted-foreground">
-                                                —
-                                            </span>
-                                        ) : (
-                                            <InstitutionCodeForm
-                                                key={`${user.id}:${user.institutionCode ?? ""}`}
-                                                action={updateInstitutionCodeAction.bind(null, user.id)}
-                                                userName={user.name}
-                                                currentCode={user.institutionCode}
-                                            />
-                                        )}
+                                        {user.institutionCode ?? "—"}
                                     </TableCell>
 
                                     <TableCell className="text-right tabular-nums">
