@@ -21,6 +21,16 @@ export const auth = betterAuth({
         defaultValue: "STUDENT",
         input: false,
       },
+      mssv: {
+        type: "string",
+        required: false,
+        input: false,
+      },
+      mscb: {
+        type: "string",
+        required: false,
+        input: false,
+      },
     },
   },
   session: {

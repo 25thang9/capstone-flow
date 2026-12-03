@@ -39,6 +39,13 @@ npx prisma db seed
 npm run dev
 ```
 
+Tài khoản mẫu có mã số:
+
+- Sinh viên: `sv.an@example.com` — MSSV `22000001`
+- Sinh viên: `sv.bich@example.com` — MSSV `22000002`
+- Giảng viên: `gv.khoa@example.com` — MSCB `1001`
+- Giảng viên: `gv.ha@example.com` — MSCB `1002`
+
 ## Kiểm tra trước khi mở PR
 
 ```bash

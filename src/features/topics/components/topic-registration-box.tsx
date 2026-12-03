@@ -124,7 +124,10 @@ export function TopicRegistrationBoxView({ topicId, lecturerId, capacity, user }
         <span className="font-medium text-foreground">{user.name}</span> ({user.email}).
       </p>
 
-      <RegistrationForm action={registerAction.bind(null, topicId)} />
+      <RegistrationForm
+        action={registerAction.bind(null, topicId)}
+        mssv={user.mssv}
+      />
     </section>
   );
 }

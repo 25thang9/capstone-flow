@@ -14,6 +14,13 @@ describe("registrationSchema", () => {
     expect(registrationSchema.safeParse(validRegistration).success).toBe(true);
   });
 
+  it("chỉ chấp nhận MSSV sinh viên gồm đúng 8 chữ số", () => {
+    for (const studentCode of ["123456", "ABC123", "123456789", "1234AB78"]) {
+      const result = registrationSchema.safeParse({ ...validRegistration, studentCode });
+      expect(result.success).toBe(false);
+    }
+  });
+
   it("bắt buộc sinh viên nhập lớp", () => {
     const result = registrationSchema.safeParse({ ...validRegistration, className: "  " });
 

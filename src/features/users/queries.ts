@@ -38,7 +38,8 @@ export async function listUsers(
                 OR: [
                     { name: contains },
                     { email: contains },
-                    { institutionCode: contains },
+                    { mssv: contains },
+                    { mscb: contains },
                 ],
 
             }
@@ -69,7 +70,6 @@ export async function listUsers(
             id: true,
             name: true,
             email: true,
-            institutionCode: true,
             role: true,
             createdAt: true,
 

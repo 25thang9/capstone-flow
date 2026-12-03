@@ -89,7 +89,13 @@ describe("TopicRegistrationBoxView", () => {
         topicId="topic-1"
         lecturerId="lec-1"
         capacity={OPEN_CAPACITY}
-        user={{ id: "sv-1", name: "Nguyễn Nhật Đăng", email: "sv@example.com", role: "STUDENT" }}
+        user={{
+          id: "sv-1",
+          name: "Nguyễn Nhật Đăng",
+          email: "sv@example.com",
+          role: "STUDENT",
+          mssv: "12345678",
+        }}
       />,
     );
 
@@ -97,5 +103,7 @@ describe("TopicRegistrationBoxView", () => {
     expect(screen.getByText("Nguyễn Nhật Đăng")).toBeInTheDocument();
     expect(screen.getByText(/sv@example\.com/)).toBeInTheDocument();
     expect(screen.getByText("Giới thiệu ngắn về bạn và lý do chọn đề tài. Tối đa 1000 ký tự.")).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Mã số sinh viên" })).toHaveValue("12345678");
+    expect(screen.getByRole("textbox", { name: "Mã số sinh viên" })).toHaveAttribute("readonly");
   });
 });

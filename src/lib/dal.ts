@@ -13,14 +13,19 @@ export type CurrentUser = {
   name: string;
   email: string;
   role: Role;
+  mssv?: string | null;
+  mscb?: string | null;
 };
 
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return null;
 
-  const { id, name, email, role } = session.user;
-  return { id, name, email, role: isRole(role) ? role : "STUDENT" };
+  const { id, name, email, role, mssv, mscb } = session.user as typeof session.user & {
+    mssv?: string | null;
+    mscb?: string | null;
+  };
+  return { id, name, email, role: isRole(role) ? role : "STUDENT", mssv, mscb };
 });
 
 export async function requireUser(): Promise<CurrentUser> {

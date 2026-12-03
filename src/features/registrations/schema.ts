@@ -11,7 +11,7 @@ export const registrationSchema = z.object({
     studentCode: z
         .string()
         .trim()
-        .regex(/^[A-Za-z0-9]{6,12}$/, "MSSV gồm 8 chữ số viết liền."),
+        .regex(/^\d{8}$/, "MSSV gồm đúng 8 chữ số viết liền."),
     className: z
         .string()
         .trim()

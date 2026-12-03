@@ -32,6 +32,20 @@ export async function registerAction(
   });
   if (!parsed.success) return validationFailure(parsed.error, formData);
 
+  const account = await prisma.user.findUnique({
+    where: { id: student.id },
+    select: { mssv: true },
+  });
+  if (!account?.mssv) {
+    return failure("Tài khoản chưa có MSSV chính thức. Hãy liên hệ quản trị viên.", formData);
+  }
+  if (!/^\d{8}$/.test(account.mssv)) {
+    return failure("MSSV của tài khoản không hợp lệ. MSSV sinh viên gồm đúng 8 chữ số.", formData);
+  }
+  if (parsed.data.studentCode !== account.mssv) {
+    return failure("MSSV nhập vào không khớp với MSSV của tài khoản.", formData);
+  }
+
   const topic = await prisma.topic.findUnique({
     where: { id: parsedTopicId.data },
     select: {

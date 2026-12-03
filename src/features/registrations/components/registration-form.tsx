@@ -17,9 +17,10 @@ import { type ActionState, idleState } from "@/lib/action-state";
 
 type RegistrationFormProps = {
   action: (state: ActionState, formData: FormData) => Promise<ActionState>;
+  mssv?: string | null;
 };
 
-export function RegistrationForm({ action }: RegistrationFormProps) {
+export function RegistrationForm({ action, mssv }: RegistrationFormProps) {
   const [state, formAction] = useActionState(action, idleState);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -45,8 +46,10 @@ export function RegistrationForm({ action }: RegistrationFormProps) {
               <Input
                 name="studentCode"
                 inputMode="numeric"
-                maxLength={12}
-                defaultValue={studentCode.value ?? ""}
+                pattern="[0-9]{8}"
+                maxLength={8}
+                defaultValue={studentCode.value ?? mssv ?? ""}
+                readOnly={Boolean(mssv)}
                 {...controlProps("studentCode", { error: studentCode.error, required: true })}
               />
             </FormField>
