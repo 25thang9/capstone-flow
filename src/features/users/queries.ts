@@ -78,6 +78,8 @@ export async function listUsers(
         select: {
             id: true,
             name: true,
+            mssv: true,
+            mscb: true,
             email: true,
             role: true,
             createdAt: true,
