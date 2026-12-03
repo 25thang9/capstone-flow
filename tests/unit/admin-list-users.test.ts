@@ -96,7 +96,13 @@ describe("listUsers - ADMIN", () => {
                         },
                     },
                     {
-                        institutionCode: {
+                        mssv: {
+                            contains: "SV0001",
+                            mode: "insensitive",
+                        },
+                    },
+                    {
+                        mscb: {
                             contains: "SV0001",
                             mode: "insensitive",
                         },
@@ -137,7 +143,13 @@ describe("listUsers - ADMIN", () => {
                         },
                     },
                     {
-                        institutionCode: {
+                        mssv: {
+                            contains: "Nguyen",
+                            mode: "insensitive",
+                        },
+                    },
+                    {
+                        mscb: {
                             contains: "Nguyen",
                             mode: "insensitive",
                         },
@@ -205,7 +217,13 @@ describe("listUsers - ADMIN", () => {
                         },
                     },
                     {
-                        institutionCode: {
+                        mssv: {
+                            contains: "SV\\_001\\%",
+                            mode: "insensitive",
+                        },
+                    },
+                    {
+                        mscb: {
                             contains: "SV\\_001\\%",
                             mode: "insensitive",
                         },
