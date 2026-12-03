@@ -71,6 +71,7 @@ async function Users({
                         <TableHeader>
                             <TableRow>
                                 <TableHead>Người dùng</TableHead>
+                                <TableHead>Mã số</TableHead>
                                 <TableHead className="text-right">
                                     Đề tài
                                 </TableHead>
@@ -93,6 +94,15 @@ async function Users({
                                             {user.email}
                                         </p>
                                     </TableCell>
+                                    
+<TableCell>
+  {user.role === "STUDENT"
+    ? (user.mssv ?? "—")
+    : user.role === "LECTURER"
+      ? (user.mscb ?? "—")
+      : "—"}
+</TableCell>
+                              
 
                                     <TableCell className="text-right tabular-nums">
                                         {user._count.topics}
