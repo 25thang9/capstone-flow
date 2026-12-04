@@ -12,20 +12,20 @@ const prisma = new PrismaClient({
 const DAY = 24 * 60 * 60 * 1000;
 const BASE_TIME = new Date("2026-11-10T02:00:00.000Z").getTime();
 
-const ACCOUNTS: { email: string; name: string; role: Role }[] = [
+const ACCOUNTS: { email: string; name: string; role: Role; mssv?: string; mscb?: string }[] = [
   { email: "admin@example.com", name: "Quản trị Khoa", role: "ADMIN" },
-  { email: "gv.khoa@example.com", name: "Trần Minh Khoa", role: "LECTURER" },
-  { email: "gv.ha@example.com", name: "Lê Thị Thu Hà", role: "LECTURER" },
-  { email: "gv.bao@example.com", name: "Phạm Quốc Bảo", role: "LECTURER" },
-  { email: "gv.yen@example.com", name: "Nguyễn Hoàng Yến", role: "LECTURER" },
-  { email: "sv.an@example.com", name: "Nguyễn Văn An", role: "STUDENT" },
-  { email: "sv.bich@example.com", name: "Trần Thị Bích", role: "STUDENT" },
-  { email: "sv.cuong@example.com", name: "Lê Hoàng Cường", role: "STUDENT" },
-  { email: "sv.dung@example.com", name: "Phạm Thuỳ Dung", role: "STUDENT" },
-  { email: "sv.duc@example.com", name: "Võ Minh Đức", role: "STUDENT" },
-  { email: "sv.han@example.com", name: "Đặng Gia Hân", role: "STUDENT" },
-  { email: "sv.huy@example.com", name: "Bùi Quang Huy", role: "STUDENT" },
-  { email: "sv.lan@example.com", name: "Hồ Ngọc Lan", role: "STUDENT" },
+  { email: "gv.khoa@example.com", name: "Trần Minh Khoa", role: "LECTURER", mscb: "1001" },
+  { email: "gv.ha@example.com", name: "Lê Thị Thu Hà", role: "LECTURER", mscb: "1002" },
+  { email: "gv.bao@example.com", name: "Phạm Quốc Bảo", role: "LECTURER", mscb: "1003" },
+  { email: "gv.yen@example.com", name: "Nguyễn Hoàng Yến", role: "LECTURER", mscb: "1004" },
+  { email: "sv.an@example.com", name: "Nguyễn Văn An", role: "STUDENT", mssv: "22000001" },
+  { email: "sv.bich@example.com", name: "Trần Thị Bích", role: "STUDENT", mssv: "22000002" },
+  { email: "sv.cuong@example.com", name: "Lê Hoàng Cường", role: "STUDENT", mssv: "22000003" },
+  { email: "sv.dung@example.com", name: "Phạm Thuỳ Dung", role: "STUDENT", mssv: "22000004" },
+  { email: "sv.duc@example.com", name: "Võ Minh Đức", role: "STUDENT", mssv: "22000005" },
+  { email: "sv.han@example.com", name: "Đặng Gia Hân", role: "STUDENT", mssv: "22000006" },
+  { email: "sv.huy@example.com", name: "Bùi Quang Huy", role: "STUDENT", mssv: "22000007" },
+  { email: "sv.lan@example.com", name: "Hồ Ngọc Lan", role: "STUDENT", mssv: "22000008" },
 ];
 
 const DEPARTMENTS = [
@@ -340,19 +340,28 @@ async function main() {
 
   const passwordHash = await hashPassword(password);
   const userIdByEmail = new Map<string, string>();
+  const mssvByEmail = new Map<string, string>();
   for (const account of ACCOUNTS) {
     const user = await prisma.user.upsert({
       where: { email: account.email },
-      update: { name: account.name, role: account.role },
+      update: {
+        name: account.name,
+        role: account.role,
+        mssv: account.mssv ?? null,
+        mscb: account.mscb ?? null,
+      },
       create: {
         id: crypto.randomUUID(),
         email: account.email,
         name: account.name,
         role: account.role,
+        mssv: account.mssv ?? null,
+        mscb: account.mscb ?? null,
         emailVerified: true,
       },
     });
     userIdByEmail.set(account.email, user.id);
+    if (account.mssv) mssvByEmail.set(account.email, account.mssv);
 
     const credential = await prisma.account.findFirst({
       where: { userId: user.id, providerId: "credential" },
@@ -379,6 +388,8 @@ async function main() {
   for (const name of TAGS) {
     await prisma.tag.upsert({ where: { name }, update: {}, create: { name, slug: slugify(name) } });
   }
+
+  console.log("Mã mẫu: GV khoa MSCB 1001 · Sinh viên An MSSV 22000001.");
 
   if ((await prisma.topic.count()) > 0) {
     console.log("Đã có đề tài trong database nên bỏ qua phần đề tài mẫu.");
@@ -412,11 +423,13 @@ async function main() {
 
   for (const [index, [topicIndex, email, status, message, lecturerNote]] of REGISTRATIONS.entries()) {
     const createdAt = new Date(BASE_TIME + (index + 1) * 60 * 60 * 1000);
+    const studentCode = mssvByEmail.get(email);
+    if (!studentCode) throw new Error(`Tài khoản ${email} không có MSSV.`);
     await prisma.registration.create({
       data: {
         topicId: topicIds[topicIndex],
         studentId: userIdByEmail.get(email)!,
-        studentCode: `2213${String(index + 101).padStart(4, "0")}`,
+        studentCode,
         className: index % 2 === 0 ? "22VLTH" : "22VLDT",
         phone: `09${String(12345670 + index).padStart(8, "0")}`,
         message,

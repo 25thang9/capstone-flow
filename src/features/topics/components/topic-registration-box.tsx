@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 import { type TopicCapacity, getAvailability } from "@/features/registrations/rules";
 import { type CurrentUser, getCurrentUser } from "@/lib/dal";
 
+import { registerAction } from "@/features/registrations/actions";
+import { RegistrationForm } from "@/features/registrations/components/registration-form";
+
 type TopicRegistrationBoxProps = {
   topicId: string;
   lecturerId: string;
@@ -116,9 +119,15 @@ export function TopicRegistrationBoxView({ topicId, lecturerId, capacity, user }
       <h2 id="registration-box-heading" className="text-lg font-semibold">
         Đăng ký đề tài
       </h2>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Đề tài đang nhận sinh viên. Chức năng gửi đăng ký trực tuyến sẽ được tích hợp ở phân hệ Sinh viên.
+      <p className="my-3 text-sm text-muted-foreground">
+        Đăng ký bằng tài khoản{" "}
+        <span className="font-medium text-foreground">{user.name}</span> ({user.email}).
       </p>
+
+      <RegistrationForm
+        action={registerAction.bind(null, topicId)}
+        mssv={user.mssv}
+      />
     </section>
   );
 }

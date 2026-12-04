@@ -5,6 +5,10 @@ vi.mock("@/lib/dal", () => ({
   getCurrentUser: vi.fn(),
 }));
 
+vi.mock("@/features/registrations/actions", () => ({
+  registerAction: vi.fn(),
+}));
+
 import { TopicRegistrationBoxView } from "@/features/topics/components/topic-registration-box";
 
 const OPEN_CAPACITY = { status: "OPEN" as const, maxStudents: 3, acceptedCount: 1 };
@@ -77,5 +81,29 @@ describe("TopicRegistrationBoxView", () => {
     );
 
     expect(screen.getByText("Chỉ dành cho sinh viên")).toBeInTheDocument();
+  });
+
+  it("sinh viên thấy tài khoản đang dùng và hướng dẫn dưới lời nhắn", () => {
+    render(
+      <TopicRegistrationBoxView
+        topicId="topic-1"
+        lecturerId="lec-1"
+        capacity={OPEN_CAPACITY}
+        user={{
+          id: "sv-1",
+          name: "Nguyễn Nhật Đăng",
+          email: "sv@example.com",
+          role: "STUDENT",
+          mssv: "12345678",
+        }}
+      />,
+    );
+
+    expect(screen.getByText(/Đăng ký bằng tài khoản/)).toBeInTheDocument();
+    expect(screen.getByText("Nguyễn Nhật Đăng")).toBeInTheDocument();
+    expect(screen.getByText(/sv@example\.com/)).toBeInTheDocument();
+    expect(screen.getByText("Giới thiệu ngắn về bạn và lý do chọn đề tài. Tối đa 1000 ký tự.")).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Mã số sinh viên" })).toHaveValue("12345678");
+    expect(screen.getByRole("textbox", { name: "Mã số sinh viên" })).toHaveAttribute("readonly");
   });
 });

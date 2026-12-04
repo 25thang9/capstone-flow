@@ -42,10 +42,13 @@ export async function listUsers(
                 OR: [
                     { name: contains },
                     { email: contains },
-                    { institutionCode: contains },
-                    ...(matchedNameIds.length > 0
-                        ? [{ id: { in: matchedNameIds } }]
-                        : []),
+
+{ mssv: contains },
+{ mscb: contains },
+...(matchedNameIds.length > 0
+  ? [{ id: { in: matchedNameIds } }]
+  : []),
+
                 ],
 
             }
@@ -75,8 +78,9 @@ export async function listUsers(
         select: {
             id: true,
             name: true,
+            mssv: true,
+            mscb: true,
             email: true,
-            institutionCode: true,
             role: true,
             createdAt: true,
 

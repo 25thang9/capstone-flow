@@ -94,10 +94,15 @@ async function Users({
                                             {user.email}
                                         </p>
                                     </TableCell>
-
-                                    <TableCell>
-                                        {user.institutionCode ?? "—"}
-                                    </TableCell>
+                                    
+<TableCell>
+  {user.role === "STUDENT"
+    ? (user.mssv ?? "—")
+    : user.role === "LECTURER"
+      ? (user.mscb ?? "—")
+      : "—"}
+</TableCell>
+                              
 
                                     <TableCell className="text-right tabular-nums">
                                         {user._count.topics}

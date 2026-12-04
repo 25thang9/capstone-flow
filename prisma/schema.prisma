@@ -25,15 +25,16 @@ enum RegistrationStatus {
 }
 
 model User {
-  id              String   @id
-  name            String
-  email           String   @unique
-  institutionCode String?  @unique
-  emailVerified   Boolean  @default(false)
-  image           String?
-  role            Role     @default(STUDENT)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id            String   @id
+  name          String
+  email         String   @unique
+  mssv          String?  @unique
+  mscb          String?  @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  role          Role     @default(STUDENT)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   sessions      Session[]
   accounts      Account[]
