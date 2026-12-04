@@ -46,6 +46,12 @@ Tài khoản mẫu có mã số:
 - Giảng viên: `gv.khoa@example.com` — MSCB `1001`
 - Giảng viên: `gv.ha@example.com` — MSCB `1002`
 
+## Đăng ký đề tài
+
+- MSSV được lấy từ tài khoản sinh viên, tự điền vào biểu mẫu và không thể chỉnh sửa.
+- Sau khi gửi, trang chi tiết đề tài hiển thị trạng thái đăng ký và thời gian gửi theo múi giờ Việt Nam thay cho biểu mẫu.
+- Chỉ đơn đang **Chờ phản hồi** mới có thể rút. Sinh viên cần xác nhận trước khi rút; xác nhận sẽ xóa đơn. Đơn đã được nhận hoặc từ chối không thể rút.
+
 ## Kiểm tra trước khi mở PR
 
 ```bash
@@ -84,5 +90,5 @@ tests/                 unit/ · component/
 - [x] **Giai đoạn 3** – Trang chủ công khai và hiện danh sách đề tài, bộ môn
 - [x] **Giai đoạn 4** – Kho đề tài: tìm kiếm, lọc, phân trang
 - [x] **Giai đoạn 5** – Chi tiết đề tài
-- [x] **Giai đoạn 6a** – Sinh viên gửi đăng ký: kiểm tra quyền, đề tài còn nhận/còn chỗ, chặn đăng ký trùng; MSSV, lớp và số điện thoại được kiểm tra bằng Zod. Đã triển khai trên nhánh phát triển, chưa merge.
-- [ ] **Giai đoạn 6b** – Trang `/my-registrations` để theo dõi phản hồi và thao tác rút đăng ký.
+- [x] **Giai đoạn 6a** – Sinh viên gửi đăng ký: kiểm tra quyền, đề tài còn nhận/còn chỗ, chặn đăng ký trùng; MSSV, lớp và số điện thoại được kiểm tra bằng Zod. Chi tiết đề tài hiển thị trạng thái/thời gian gửi và cho rút đơn đang chờ sau xác nhận. Đã triển khai trên nhánh phát triển, chưa merge.
+- [ ] **Giai đoạn 6b** – Trang `/my-registrations` để xem danh sách đăng ký và theo dõi phản hồi.

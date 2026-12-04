@@ -93,3 +93,30 @@ export async function registerAction(
   revalidatePath("/", "layout");
   return success("Đã gửi đăng ký. Giảng viên sẽ phản hồi sau.");
 }
+
+export async function withdrawRegistrationAction(
+  registrationId: string,
+  topicId: string,
+): Promise<ActionState> {
+  const student = await requireRole("STUDENT");
+  const parsed = z.object({
+    registrationId: z.string().trim().min(1).max(40),
+    topicId: z.string().trim().min(1).max(40),
+  }).safeParse({ registrationId, topicId });
+  if (!parsed.success) return failure("Thông tin đơn đăng ký không hợp lệ.");
+
+  const { count } = await prisma.registration.deleteMany({
+    where: {
+      id: parsed.data.registrationId,
+      topicId: parsed.data.topicId,
+      studentId: student.id,
+      status: "PENDING",
+    },
+  });
+  if (count === 0) {
+    return failure("Không thể rút đơn này. Đơn có thể đã được xử lý hoặc không còn tồn tại.");
+  }
+
+  revalidatePath("/", "layout");
+  return success("Đã rút đơn đăng ký.");
+}
