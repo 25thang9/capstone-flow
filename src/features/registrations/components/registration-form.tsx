@@ -50,6 +50,7 @@ export function RegistrationForm({ action, mssv }: RegistrationFormProps) {
                 maxLength={8}
                 defaultValue={studentCode.value ?? mssv ?? ""}
                 readOnly={Boolean(mssv)}
+                className={mssv ? "read-only:cursor-not-allowed read-only:bg-muted read-only:text-muted-foreground dark:read-only:bg-muted" : undefined}
                 {...controlProps("studentCode", { error: studentCode.error, required: true })}
               />
             </FormField>

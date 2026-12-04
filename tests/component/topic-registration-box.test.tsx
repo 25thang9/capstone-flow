@@ -1,5 +1,8 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+
+import { formatDateTime } from "@/lib/text";
 
 vi.mock("@/lib/dal", () => ({
   getCurrentUser: vi.fn(),
@@ -7,6 +10,11 @@ vi.mock("@/lib/dal", () => ({
 
 vi.mock("@/features/registrations/actions", () => ({
   registerAction: vi.fn(),
+  withdrawRegistrationAction: vi.fn(),
+}));
+
+vi.mock("@/features/registrations/queries", () => ({
+  getMyTopicRegistration: vi.fn(),
 }));
 
 import { TopicRegistrationBoxView } from "@/features/topics/components/topic-registration-box";
@@ -89,6 +97,7 @@ describe("TopicRegistrationBoxView", () => {
         topicId="topic-1"
         lecturerId="lec-1"
         capacity={OPEN_CAPACITY}
+        registration={null}
         user={{
           id: "sv-1",
           name: "Nguyễn Nhật Đăng",
@@ -105,5 +114,55 @@ describe("TopicRegistrationBoxView", () => {
     expect(screen.getByText("Giới thiệu ngắn về bạn và lý do chọn đề tài. Tối đa 1000 ký tự.")).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Mã số sinh viên" })).toHaveValue("12345678");
     expect(screen.getByRole("textbox", { name: "Mã số sinh viên" })).toHaveAttribute("readonly");
+    expect(screen.getByRole("textbox", { name: "Mã số sinh viên" })).toHaveClass("read-only:bg-muted");
+  });
+
+  it.each([
+    ["PENDING", "Chờ phản hồi", true],
+    ["ACCEPTED", "Đã nhận", false],
+    ["REJECTED", "Từ chối", false],
+  ] as const)("sinh viên thấy trạng thái %s thay cho form đăng ký", (status, label, canWithdraw) => {
+    const submittedAt = new Date("2026-12-04T05:00:00.000Z");
+    render(
+      <TopicRegistrationBoxView
+        topicId="topic-1"
+        lecturerId="lec-1"
+        capacity={{ status: "CLOSED", maxStudents: 2, acceptedCount: 2 }}
+        registration={{ id: "registration-1", status, createdAt: submittedAt }}
+        user={{ id: "sv-1", name: "Nguyễn Nhật Đăng", email: "sv@example.com", role: "STUDENT" }}
+      />,
+    );
+
+    expect(screen.getByText("Bạn đã đăng ký đề tài này")).toBeInTheDocument();
+    expect(screen.getByText(label)).toBeInTheDocument();
+    expect(screen.getByText(`Thời gian gửi: ${formatDateTime(submittedAt)}`)).toBeInTheDocument();
+    if (canWithdraw) {
+      expect(screen.getByRole("button", { name: "Rút đơn" })).toBeInTheDocument();
+    } else {
+      expect(screen.queryByRole("button", { name: "Rút đơn" })).not.toBeInTheDocument();
+    }
+    expect(screen.queryByRole("button", { name: "Gửi đăng ký" })).not.toBeInTheDocument();
+  });
+
+  it("yêu cầu xác nhận trước khi rút đơn đang chờ", async () => {
+    const user = userEvent.setup();
+    render(
+      <TopicRegistrationBoxView
+        topicId="topic-1"
+        lecturerId="lec-1"
+        capacity={OPEN_CAPACITY}
+        registration={{
+          id: "registration-1",
+          status: "PENDING",
+          createdAt: new Date("2026-12-04T05:00:00.000Z"),
+        }}
+        user={{ id: "sv-1", name: "Nguyễn Nhật Đăng", email: "sv@example.com", role: "STUDENT" }}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Rút đơn" }));
+    expect(screen.getByRole("heading", { name: "Rút đơn đăng ký?" })).toBeInTheDocument();
+    expect(screen.getByText("Đơn đăng ký đang chờ phản hồi sẽ bị xóa và không thể khôi phục.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Xác nhận rút đơn" })).toBeInTheDocument();
   });
 });

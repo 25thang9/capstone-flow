@@ -1,10 +1,15 @@
 import Link from "next/link";
 
+import { ConfirmAction } from "@/components/shared/confirm-action";
+import { RegistrationStatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
+import type { RegistrationStatus } from "@/generated/prisma/enums";
+import { getMyTopicRegistration } from "@/features/registrations/queries";
 import { type TopicCapacity, getAvailability } from "@/features/registrations/rules";
 import { type CurrentUser, getCurrentUser } from "@/lib/dal";
+import { formatDateTime } from "@/lib/text";
 
-import { registerAction } from "@/features/registrations/actions";
+import { registerAction, withdrawRegistrationAction } from "@/features/registrations/actions";
 import { RegistrationForm } from "@/features/registrations/components/registration-form";
 
 type TopicRegistrationBoxProps = {
@@ -15,14 +20,28 @@ type TopicRegistrationBoxProps = {
 
 type TopicRegistrationBoxViewProps = TopicRegistrationBoxProps & {
   user: CurrentUser | null;
+  registration?: {
+    id: string;
+    status: RegistrationStatus;
+    createdAt: Date;
+  } | null;
 };
 
 export async function TopicRegistrationBox(props: TopicRegistrationBoxProps) {
   const user = await getCurrentUser();
-  return <TopicRegistrationBoxView {...props} user={user} />;
+  const registration = user?.role === "STUDENT"
+    ? await getMyTopicRegistration(props.topicId)
+    : null;
+  return <TopicRegistrationBoxView {...props} user={user} registration={registration} />;
 }
 
-export function TopicRegistrationBoxView({ topicId, lecturerId, capacity, user }: TopicRegistrationBoxViewProps) {
+export function TopicRegistrationBoxView({
+  topicId,
+  lecturerId,
+  capacity,
+  user,
+  registration = null,
+}: TopicRegistrationBoxViewProps) {
   const availability = getAvailability(capacity);
 
   if (user?.role === "LECTURER" && user.id === lecturerId) {
@@ -52,6 +71,39 @@ export function TopicRegistrationBoxView({ topicId, lecturerId, capacity, user }
         <p className="mt-2 text-sm text-muted-foreground">
           Tài khoản giảng viên và quản trị viên không dùng để gửi đăng ký đề tài.
         </p>
+      </section>
+    );
+  }
+
+  if (user?.role === "STUDENT" && registration) {
+    return (
+      <section aria-labelledby="registration-box-heading" className="rounded-lg border bg-card p-5">
+        <h2 id="registration-box-heading" className="text-lg font-semibold">
+          Bạn đã đăng ký đề tài này
+        </h2>
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-muted-foreground">Trạng thái:</span>
+          <RegistrationStatusBadge status={registration.status} />
+        </div>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Thời gian gửi: {formatDateTime(registration.createdAt)}
+        </p>
+        {registration.status === "PENDING" ? (
+          <div className="mt-4">
+            <ConfirmAction
+              trigger={
+                <Button type="button" variant="destructive" className="w-full">
+                  Rút đơn
+                </Button>
+              }
+              title="Rút đơn đăng ký?"
+              description="Đơn đăng ký đang chờ phản hồi sẽ bị xóa và không thể khôi phục."
+              confirmLabel="Xác nhận rút đơn"
+              destructive
+              action={withdrawRegistrationAction.bind(null, registration.id, topicId)}
+            />
+          </div>
+        ) : null}
       </section>
     );
   }
