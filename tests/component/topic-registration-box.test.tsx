@@ -136,6 +136,10 @@ describe("TopicRegistrationBoxView", () => {
     expect(screen.getByText("Bạn đã đăng ký đề tài này")).toBeInTheDocument();
     expect(screen.getByText(label)).toBeInTheDocument();
     expect(screen.getByText(`Thời gian gửi: ${formatDateTime(submittedAt)}`)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Xem đăng ký của tôi" })).toHaveAttribute(
+      "href",
+      "/my-registrations",
+    );
     if (canWithdraw) {
       expect(screen.getByRole("button", { name: "Rút đơn" })).toBeInTheDocument();
     } else {

@@ -88,11 +88,14 @@ export function TopicRegistrationBoxView({
         <p className="mt-2 text-sm text-muted-foreground">
           Thời gian gửi: {formatDateTime(registration.createdAt)}
         </p>
-        {registration.status === "PENDING" ? (
-          <div className="mt-4">
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+          <Button asChild variant="outline" className="w-full flex-1">
+            <Link href="/my-registrations">Xem đăng ký của tôi</Link>
+          </Button>
+          {registration.status === "PENDING" ? (
             <ConfirmAction
               trigger={
-                <Button type="button" variant="destructive" className="w-full">
+                <Button type="button" variant="destructive" className="w-full flex-1">
                   Rút đơn
                 </Button>
               }
@@ -102,8 +105,8 @@ export function TopicRegistrationBoxView({
               destructive
               action={withdrawRegistrationAction.bind(null, registration.id, topicId)}
             />
-          </div>
-        ) : null}
+          ) : null}
+        </div>
       </section>
     );
   }
