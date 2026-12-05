@@ -22,6 +22,8 @@ import { listUsers } from "@/features/users/queries";
 import { requireRole } from "@/lib/dal";
 import { ROLE_LABEL } from "@/lib/roles";
 import { formatDate } from "@/lib/text";
+import { changeRoleAction } from "@/features/users/actions";
+import { RoleForm } from "@/features/users/components/role-form";
 
 export const metadata: Metadata = {
     title: "Người dùng",
@@ -94,15 +96,15 @@ async function Users({
                                             {user.email}
                                         </p>
                                     </TableCell>
-                                    
-<TableCell>
-  {user.role === "STUDENT"
-    ? (user.mssv ?? "—")
-    : user.role === "LECTURER"
-      ? (user.mscb ?? "—")
-      : "—"}
-</TableCell>
-                              
+
+                                    <TableCell>
+                                        {user.role === "STUDENT"
+                                            ? (user.mssv ?? "—")
+                                            : user.role === "LECTURER"
+                                                ? (user.mscb ?? "—")
+                                                : "—"}
+                                    </TableCell>
+
 
                                     <TableCell className="text-right tabular-nums">
                                         {user._count.topics}
@@ -117,12 +119,17 @@ async function Users({
                                     </TableCell>
 
                                     <TableCell>
-                                        <span className="text-sm">
-                                            {ROLE_LABEL[user.role]}
-                                            {user.id === admin.id
-                                                ? " (bạn)"
-                                                : ""}
-                                        </span>
+                                        {user.id === admin.id ? (
+                                            <span className="text-sm">
+                                                {ROLE_LABEL[user.role]} (bạn)
+                                            </span>
+                                        ) : (
+                                            <RoleForm
+                                                action={changeRoleAction.bind(null, user.id)}
+                                                userName={user.name}
+                                                currentRole={user.role}
+                                            />
+                                        )}
                                     </TableCell>
                                 </TableRow>
                             ))}
