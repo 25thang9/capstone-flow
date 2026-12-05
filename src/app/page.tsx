@@ -33,36 +33,31 @@ export default function HomePage() {
       <section className="relative isolate overflow-hidden bg-brand text-brand-foreground">
         <div
           aria-hidden="true"
-          className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_80%_90%_at_85%_10%,black,transparent)]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -top-40 -right-24 -z-10 size-[34rem] rounded-full bg-[oklch(0.55_0.17_255)] opacity-30 blur-3xl"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_75%_50%_at_50%_0%,oklch(0.48_0.13_255_/_0.22),transparent_70%)]"
         />
 
-        <div className="container-page grid gap-12 py-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center lg:py-20">
-          <div>
-            <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-medium">
-              <span className="size-1.5 rounded-full bg-[oklch(0.82_0.15_155)]" aria-hidden="true" />
-              Kho đề tài đồ án · Học kỳ 1, 2026–2027
+        <div className="container-page grid grid-cols-1 items-center gap-8 py-12 lg:grid-cols-12 lg:gap-10 lg:py-16">
+          <div className="lg:col-span-7">
+            <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-3 py-1 text-xs font-medium text-white/90 sm:text-sm">
+              <span className="size-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
+              <span>Học kỳ 1, 2026–2027 · Đang mở đăng ký</span>
             </p>
             <h1
-              className="animate-rise mt-5 text-4xl leading-[1.12] font-semibold tracking-tight sm:text-5xl lg:text-[3.5rem]"
+              className="animate-rise mt-4 text-3xl leading-[1.15] font-semibold tracking-tight text-white sm:text-4xl lg:text-[2.75rem]"
               style={stagger(1)}
             >
-              <span className="block">Tìm đúng đề tài.</span>
-              <span className="block">Tự tin bắt đầu đồ án.</span>
+              Tra cứu &amp; đăng ký đề tài đồ án chuyên ngành
             </h1>
-            <p className="animate-rise mt-5 max-w-xl text-lg text-white/80" style={stagger(2)}>
-              Khám phá đề tài theo bộ môn, công nghệ và giảng viên; đăng ký trực tuyến và theo dõi phản hồi tại cùng một
-              nơi.
+            <p className="animate-rise mt-4 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg" style={stagger(2)}>
+              Xem danh sách đề tài mở đăng ký theo từng bộ môn, kiểm tra yêu cầu kỹ năng và gửi nguyện vọng trực
+              tiếp tới giảng viên hướng dẫn.
             </p>
 
             <form
               action="/topics"
               method="get"
               role="search"
-              className="animate-rise mt-8 flex max-w-xl gap-2 rounded-xl bg-white/10 p-1.5 ring-1 ring-white/20 backdrop-blur-sm"
+              className="animate-rise mt-7 flex max-w-xl gap-2 rounded-xl bg-white/10 p-1.5 ring-1 ring-white/20 backdrop-blur-sm"
               style={stagger(3)}
             >
               <label htmlFor="home-search" className="sr-only">
@@ -76,7 +71,11 @@ export default function HomePage() {
                 placeholder="Ví dụ: ESP32, Monte Carlo, xử lý ảnh…"
                 className="h-11 border-transparent bg-white text-slate-900 placeholder:text-slate-500 dark:bg-white"
               />
-              <Button type="submit" size="lg" className="h-11 bg-white text-slate-900 hover:bg-white/90">
+              <Button
+                type="submit"
+                size="lg"
+                className="h-11 shrink-0 cursor-pointer bg-amber-400 font-semibold text-slate-950 transition-colors duration-200 hover:bg-amber-300"
+              >
                 <SearchIcon aria-hidden="true" />
                 Tìm đề tài
               </Button>
@@ -92,7 +91,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="animate-rise" style={stagger(3)}>
+          <div className="animate-rise lg:col-span-5" style={stagger(3)}>
             <Suspense fallback={<Skeleton className="h-40 w-full bg-white/10" />}>
               <StatsPanel />
             </Suspense>
