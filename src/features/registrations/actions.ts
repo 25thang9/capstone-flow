@@ -49,6 +49,8 @@ export async function registerAction(
   const topic = await prisma.topic.findUnique({
     where: { id: parsedTopicId.data },
     select: {
+      lecturerId: true,
+      title: true,
       status: true,
       maxStudents: true,
       _count: {
@@ -75,12 +77,22 @@ export async function registerAction(
   }
 
   try {
-    await prisma.registration.create({
-      data: {
-        ...parsed.data,
-        topicId: parsedTopicId.data,
-        studentId: student.id,
-      },
+    await prisma.$transaction(async (tx) => {
+      await tx.registration.create({
+        data: {
+          ...parsed.data,
+          topicId: parsedTopicId.data,
+          studentId: student.id,
+        },
+      });
+      await tx.notification.create({
+        data: {
+          userId: topic.lecturerId,
+          type: "REGISTRATION_SUBMITTED",
+          title: "Có sinh viên mới đăng ký đề tài",
+          message: `${student.name} đã gửi đăng ký đề tài “${topic.title}”.`,
+        },
+      });
     });
   } catch (error) {
     // Ràng buộc unique (topicId, studentId) chặn gửi trùng gần như đồng thời.

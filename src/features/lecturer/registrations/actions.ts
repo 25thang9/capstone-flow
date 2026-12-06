@@ -28,7 +28,12 @@ export async function respondAction(_prev: ActionState, formData: FormData): Pro
       // Không bao giờ tin lecturerId của form. ID lấy từ session và lọc trong DB.
       const registration = await tx.registration.findFirst({
         where: { id: registrationId, topic: { lecturerId: lecturer.id } },
-        select: { status: true, topicId: true, topic: { select: { maxStudents: true } } },
+        select: {
+          status: true,
+          topicId: true,
+          studentId: true,
+          topic: { select: { maxStudents: true, title: true } },
+        },
       });
       if (!registration) return { kind: "notFound" } as const;
 
@@ -42,6 +47,16 @@ export async function respondAction(_prev: ActionState, formData: FormData): Pro
       await tx.registration.update({
         where: { id: registrationId },
         data: { status, lecturerNote, respondedAt: new Date() },
+      });
+      await tx.notification.create({
+        data: {
+          userId: registration.studentId,
+          type: status === "ACCEPTED" ? "REGISTRATION_ACCEPTED" : "REGISTRATION_REJECTED",
+          title: status === "ACCEPTED" ? "Đăng ký đã được duyệt" : "Đăng ký chưa được duyệt",
+          message: `Giảng viên đã ${
+            status === "ACCEPTED" ? "duyệt" : "từ chối"
+          } đăng ký đề tài “${registration.topic.title}”.`,
+        },
       });
       const filled = willFillTopic({ next: status, topic });
       if (filled) {

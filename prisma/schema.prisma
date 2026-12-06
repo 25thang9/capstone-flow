@@ -24,6 +24,12 @@ enum RegistrationStatus {
   REJECTED
 }
 
+enum NotificationType {
+  REGISTRATION_ACCEPTED
+  REGISTRATION_REJECTED
+  REGISTRATION_SUBMITTED
+}
+
 model User {
   id            String   @id
   name          String
@@ -40,6 +46,7 @@ model User {
   accounts      Account[]
   topics        Topic[]
   registrations Registration[]
+  notifications Notification[]
 
   @@index([role])
   @@map("user")
@@ -158,4 +165,19 @@ model Registration {
   @@index([studentId])
   @@index([topicId, status])
   @@map("registration")
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  type      NotificationType
+  title     String
+  message   String
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+  @@map("notification")
 }
