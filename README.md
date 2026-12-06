@@ -46,6 +46,10 @@ Tài khoản mẫu có mã số:
 - Giảng viên: `gv.khoa@example.com` — MSCB `1001`
 - Giảng viên: `gv.ha@example.com` — MSCB `1002`
 
+## Triển khai và dùng thử
+
+Xem [hướng dẫn triển khai Vercel và đăng nhập bằng tài khoản mẫu](./README_DEPLOY.md).
+
 ## Đăng ký đề tài
 
 - MSSV được lấy từ tài khoản sinh viên, tự điền vào biểu mẫu và không thể chỉnh sửa.
