@@ -83,12 +83,10 @@ tests/                 unit/ · component/
 | `Topic` | Đề tài | n–1 `User` (giảng viên), n–1 `Department`, n–n `Tag`, 1–n `Registration` |
 | `Registration` | Sinh viên đăng ký đề tài | n–1 `Topic`, n–1 `User` (sinh viên); unique `(topicId, studentId)` |
 
-## Tiến độ
+## Tiến độ 
 
 - [x] **Giai đoạn 1** – Nền móng: cấu hình TypeScript / Prisma 7 / Vitest, schema + migration + seed, tầng `src/lib`
 - [x] **Giai đoạn 2** – Giao diện chung, đăng nhập / đăng ký, trang giới thiệu
 - [x] **Giai đoạn 3** – Trang chủ công khai và hiện danh sách đề tài, bộ môn
 - [x] **Giai đoạn 4** – Kho đề tài: tìm kiếm, lọc, phân trang
 - [x] **Giai đoạn 5** – Chi tiết đề tài
-- [x] **Giai đoạn 6a** – Sinh viên gửi đăng ký: kiểm tra quyền, đề tài còn nhận/còn chỗ, chặn đăng ký trùng; MSSV, lớp và số điện thoại được kiểm tra bằng Zod. Chi tiết đề tài hiển thị trạng thái/thời gian gửi và cho rút đơn đang chờ sau xác nhận. Đã triển khai trên nhánh phát triển, chưa merge.
-- [ ] **Giai đoạn 6b** – Trang `/my-registrations` để xem danh sách đăng ký và theo dõi phản hồi.
