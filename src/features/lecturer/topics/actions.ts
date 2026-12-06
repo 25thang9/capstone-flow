@@ -27,7 +27,6 @@ export async function createTopicAction(_prev: ActionState, formData: FormData):
       },
     });
   } catch (error) {
-    // B3: báo lỗi dễ hiểu nếu bộ môn/thẻ bị xoá trước lúc bấm Đăng.
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
       (error.code === "P2003" || error.code === "P2025")
