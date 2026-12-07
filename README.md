@@ -3,6 +3,7 @@
 Hệ thống quản lý và đăng ký đề tài đồ án chuyên ngành của **Khoa Vật lý – Vật lý Kỹ thuật** (Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM), được xây dựng trong môn **Phát triển ứng dụng web (PHY10615, HK1 2026–2027)**. Website giúp giảng viên công bố đề tài và xét duyệt nguyện vọng, sinh viên tra cứu/đăng ký trực tuyến và theo dõi phản hồi, còn quản trị viên quản lý người dùng và danh mục khoa.
 
 - **Bản triển khai Production:** https://capstone-flow.vercel.app
+- **Tài khoản demo:** xem [Mục 5 — Tài khoản Demo](#5-tài-khoản-demo)
 - **Repository:** https://github.com/25thang9/capstone-flow
 
 ---
@@ -45,7 +46,7 @@ Hệ thống quản lý và đăng ký đề tài đồ án chuyên ngành của
 | Giao diện & Biểu đồ | Tailwind CSS `4.3.3`, shadcn/ui `4.23.0` (Radix UI `1.8.1`), Lucide React `1.73.0`, `next-themes 0.4.6`, Sonner `2.0.8`, Recharts `3.8.0` |
 | Cơ sở dữ liệu & ORM | PostgreSQL (Neon), Prisma ORM `7.10.1`, `@prisma/adapter-pg 7.10.1` |
 | Xác thực & Validation | Better Auth `1.7.25` (email & mật khẩu, 3 vai trò `STUDENT`, `LECTURER`, `ADMIN`), Zod `4.6.7` |
-| Kiểm thử & CI | Vitest `5.1.0`, Testing Library (`@testing-library/react 16.3.3`), ESLint `^9` (`eslint-config-next 16.4.6`), GitHub Actions CI (Node.js 24 + PostgreSQL 17) |
+| Kiểm thử & CI | Vitest `5.1.0`, Testing Library (`@testing-library/react 16.3.3`), Playwright (`@playwright/test 1.65.1`), ESLint `^9` (`eslint-config-next 16.4.6`), GitHub Actions CI (Node.js 24 + PostgreSQL 17) |
 
 ---
 
@@ -73,10 +74,13 @@ Hệ thống quản lý và đăng ký đề tài đồ án chuyên ngành của
 - ☑ Quản lý người dùng (`/admin/users`): tìm theo tên (hỗ trợ tiếng Việt không dấu), email, MSSV/MSCB; lọc vai trò, phân trang và đổi vai trò (chặn tự đổi quyền bản thân và chặn hạ quyền giảng viên đã có đề tài).
 - ☑ Quản lý danh mục (`/admin/catalog`): thêm, đổi tên, xóa bộ môn và thẻ công nghệ (ngăn xóa bộ môn đang có đề tài).
 
+### Kiểm thử
+- ☑ Unit & Component tests với Vitest (`npx vitest run`: 38 file, 194 tests).
+- ☑ Bộ kiểm thử E2E với Playwright (`npx playwright test`: 3 file, 5 kịch bản cho Khách, RBAC, Sinh viên, Giảng viên và Quản trị viên).
+
 ### Ngoài phạm vi / chưa triển khai
 - ✖ Xác minh email, gửi thông báo qua email và liên kết tài khoản/SSO của Trường.
 - ✖ Quản lý tiến độ thực hiện, nộp báo cáo và chấm điểm đồ án sau khi được nhận.
-- ✖ Bộ kiểm thử E2E bằng Playwright (`npx playwright test`).
 
 ---
 
@@ -146,9 +150,14 @@ npm run lint         # Kiểm tra ESLint
 npm run typecheck    # Sinh route types Next.js và kiểm tra TypeScript
 npx vitest run       # Chạy toàn bộ Unit & Component tests (38 file / 194 tests)
 npm run build        # Build bản production Next.js
+npx playwright test  # Chạy kiểm thử E2E bằng Playwright (3 file / 5 kịch bản)
 ```
 
-> Về kiểm thử E2E (`npx playwright test` / `npm run test:e2e`): repo đã khai báo `@playwright/test` trong `package.json`, nhưng hiện chưa thiết lập `playwright.config.*` hay kịch bản test E2E.
+> Lưu ý khi chạy E2E: nếu lần đầu chạy trên máy mới chưa có trình duyệt của Playwright, cài thêm Chromium bằng `npx playwright install chromium`. Cấu hình trong `playwright.config.ts` tự dùng `E2E_DATABASE_URL` (nếu đã cấu hình giá trị thật) hoặc `DATABASE_URL` và tự dọn dữ liệu tạo ra trong quá trình test.
+
+### Triển khai lên Vercel
+
+Trên **Vercel → Project → Settings → Environment Variables**, cấu hình 4 biến môi trường (`DATABASE_URL`, `DIRECT_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` trỏ về URL deployment trên Vercel). Script `npm run vercel-build` sẽ tự chạy `prisma migrate deploy && next build` khi deploy. Không chạy seed trên database production dùng chung.
 
 ---
 
@@ -164,7 +173,7 @@ npm run build        # Build bản production Next.js
 ### Giới hạn đã biết
 - **Cấp `MSSV` cho tài khoản tự đăng ký:** Người dùng tự đăng ký qua `/register` mặc định có `mssv = null`, và trang `/admin/users` hiện chỉ có chức năng đổi vai trò (chưa có form cấp/sửa `mssv`/`mscb`), nên tài khoản tự đăng ký mới chưa thể gửi đăng ký đề tài nếu chưa được cập nhật `mssv` trong database.
 - **Đồng bộ thông báo & một số trạng thái biên:** Chưa có gửi thông báo qua email (chỉ có thông báo trong ứng dụng, lấy tối đa 50 thông báo mới nhất); khi sinh viên rút đơn hoặc giảng viên xóa đề tài/chuyển đơn từ `ACCEPTED` sang `REJECTED`, hệ thống chưa tự động xóa thông báo cũ hoặc tự mở lại đề tài.
-- **Kiểm thử E2E & build offline:** Chưa có cấu hình và test Playwright (`npx playwright test`); lệnh `npm run build` cần kết nối Internet để tải font `Be Vietnam Pro` từ Google Fonts.
+- **Build offline:** Lệnh `npm run build` cần kết nối Internet để tải font `Be Vietnam Pro` từ Google Fonts.
 
 ---
 
@@ -183,8 +192,7 @@ capstone-flow/
 │   ├── components/            # ui/ (shadcn), layout/ (Header, Footer, UserNav), shared/
 │   ├── features/              # admin, auth, catalog, lecturer, notifications, registrations, stats, topics, users
 │   └── lib/                   # Hạ tầng dùng chung: prisma, auth, dal, roles, pagination, action-state, labels, text, csv
-└── tests/                     # Unit tests (tests/unit/) và Component tests (tests/component/)
+├── playwright.config.ts       # Cấu hình Playwright E2E (Chromium, webServer cổng 3000)
+└── tests/                     # Unit (tests/unit/), Component (tests/component/) và E2E (tests/e2e/)
 ```
-
 - **Nhật ký sử dụng AI của nhóm:** [AI_LOG.md](./AI_LOG.md)
-- **Hướng dẫn triển khai Vercel & tài khoản mẫu:** [README_DEPLOY.md](./README_DEPLOY.md)
