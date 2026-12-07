@@ -12,7 +12,7 @@
    | Giảng viên | `gv.khoa@example.com` |
    | Quản trị viên | `admin@example.com` |
 
-   Mật khẩu demo được quản trị viên chia sẻ riêng. Không dùng mật khẩu demo cho tài khoản cá nhân hoặc dịch vụ khác.
+   Mật khẩu dùng chung cho tất cả tài khoản demo trên Vercel là `1234567890`. Không dùng mật khẩu demo cho tài khoản cá nhân hoặc dịch vụ khác.
 
 Nếu không đăng nhập được, hãy liên hệ nhóm quản lý bản triển khai để xác nhận tài khoản đã được tạo và mật khẩu hiện hành. Không chạy seed trên database Vercel đang dùng chung: thao tác seed cập nhật mật khẩu của các tài khoản mẫu.
 
