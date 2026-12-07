@@ -57,6 +57,7 @@ export function SignUpForm({ next }: { next?: string }) {
   useFocusFirstInvalid(state, formRef);
   const name = fieldState(state, "name");
   const email = fieldState(state, "email");
+  const mssv = fieldState(state, "mssv");
   const password = fieldState(state, "password");
   const confirmPassword = fieldState(state, "confirmPassword");
   const passwordHint = "Ít nhất 8 ký tự.";
@@ -84,6 +85,18 @@ export function SignUpForm({ next }: { next?: string }) {
             autoComplete="username"
             defaultValue={email.value ?? ""}
             {...controlProps("email", { error: email.error, required: true })}
+          />
+        </FormField>
+
+        <FormField id="mssv" label="Mã số sinh viên" required error={mssv.error}>
+          <Input
+            name="mssv"
+            inputMode="numeric"
+            autoComplete="off"
+            defaultValue={mssv.value ?? ""}
+            maxLength={8}
+            pattern="[0-9]{8}"
+            {...controlProps("mssv", { error: mssv.error, required: true })}
           />
         </FormField>
 
