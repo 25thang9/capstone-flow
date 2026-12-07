@@ -94,7 +94,7 @@ export default function AboutPage() {
           </section>
         </div>
 
-        <aside className="lg:sticky lg:top-6 lg:self-start">
+        <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-lg border bg-card p-5">
             <h2 className="text-lg font-semibold">Bắt đầu</h2>
             <p className="mt-2 text-sm text-muted-foreground">

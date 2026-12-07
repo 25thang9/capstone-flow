@@ -93,7 +93,7 @@ async function TopicDetail({ params }: { params: Promise<{ id: string }> }) {
           ) : null}
         </div>
 
-        <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
+        <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           <dl className="divide-y rounded-lg border bg-card text-sm">
             <Fact label="Giảng viên hướng dẫn" value={topic.lecturer.name} />
             <Fact label="Bộ môn" value={topic.department.name} />

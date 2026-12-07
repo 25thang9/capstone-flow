@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { RotateCcwIcon, SearchIcon } from "lucide-react";
 
@@ -19,6 +22,23 @@ type TopicFilterFormProps = {
 };
 
 export function TopicFilterForm({ filters, departments, tags }: TopicFilterFormProps) {
+  const qRef = useRef<HTMLInputElement>(null);
+  const departmentRef = useRef<HTMLSelectElement>(null);
+  const tagRef = useRef<HTMLSelectElement>(null);
+  const statusRef = useRef<HTMLSelectElement>(null);
+
+  useEffect(() => {
+    const fields: Array<[HTMLInputElement | HTMLSelectElement | null, string]> = [
+      [qRef.current, filters.q],
+      [departmentRef.current, filters.department],
+      [tagRef.current, filters.tag],
+      [statusRef.current, filters.status],
+    ];
+    for (const [el, value] of fields) {
+      if (el && el.value !== value) el.value = value;
+    }
+  }, [filters.q, filters.department, filters.tag, filters.status]);
+
   return (
     <FilterForm
       pathname="/topics"
@@ -33,6 +53,7 @@ export function TopicFilterForm({ filters, departments, tags }: TopicFilterFormP
             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
           />
           <Input
+            ref={qRef}
             id="filter-q"
             name="q"
             type="search"
@@ -46,7 +67,7 @@ export function TopicFilterForm({ filters, departments, tags }: TopicFilterFormP
 
       <div className="grid gap-1.5">
         <Label htmlFor="filter-department">Bộ môn</Label>
-        <NativeSelect id="filter-department" name="department" defaultValue={filters.department} className="w-full">
+        <NativeSelect ref={departmentRef} id="filter-department" name="department" defaultValue={filters.department} className="w-full">
           <NativeSelectOption value="">Tất cả bộ môn</NativeSelectOption>
           {departments.map((item) => (
             <NativeSelectOption key={item.slug} value={item.slug}>
@@ -58,7 +79,7 @@ export function TopicFilterForm({ filters, departments, tags }: TopicFilterFormP
 
       <div className="grid gap-1.5">
         <Label htmlFor="filter-tag">Thẻ</Label>
-        <NativeSelect id="filter-tag" name="tag" defaultValue={filters.tag} className="w-full">
+        <NativeSelect ref={tagRef} id="filter-tag" name="tag" defaultValue={filters.tag} className="w-full">
           <NativeSelectOption value="">Tất cả thẻ</NativeSelectOption>
           {tags.map((item) => (
             <NativeSelectOption key={item.slug} value={item.slug}>
@@ -70,7 +91,7 @@ export function TopicFilterForm({ filters, departments, tags }: TopicFilterFormP
 
       <div className="grid gap-1.5">
         <Label htmlFor="filter-status">Trạng thái</Label>
-        <NativeSelect id="filter-status" name="status" defaultValue={filters.status} className="w-full">
+        <NativeSelect ref={statusRef} id="filter-status" name="status" defaultValue={filters.status} className="w-full">
           <NativeSelectOption value="OPEN">Đang nhận</NativeSelectOption>
           <NativeSelectOption value="CLOSED">Đã đóng</NativeSelectOption>
           <NativeSelectOption value="ALL">Tất cả</NativeSelectOption>
