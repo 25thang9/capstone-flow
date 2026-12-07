@@ -11,6 +11,7 @@ type NavItem = { href: string; label: string };
 export function MobileNavMenu({ links, children }: { links: NavItem[]; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
+  const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -22,12 +23,24 @@ export function MobileNavMenu({ links, children }: { links: NavItem[]; children:
       triggerRef.current?.focus();
     };
 
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (containerRef.current?.contains(target)) return;
+      if (target.closest("[data-radix-popper-content-wrapper]")) return;
+      setOpen(false);
+    };
+
     window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    window.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("pointerdown", closeOnOutsidePointer);
+    };
   }, [open]);
 
   return (
-    <div className="relative lg:hidden">
+    <div ref={containerRef} className="relative lg:hidden">
       <Button
         ref={triggerRef}
         type="button"
@@ -44,6 +57,11 @@ export function MobileNavMenu({ links, children }: { links: NavItem[]; children:
       <div
         id={panelId}
         hidden={!open}
+        onClick={(event) => {
+          if (event.target instanceof Element && event.target.closest("a[href]")) {
+            setOpen(false);
+          }
+        }}
         className="absolute right-0 top-full z-50 mt-2 w-64 rounded-lg border bg-card p-2 shadow-card"
       >
         <nav aria-label="Điều hướng trên màn hình nhỏ" className="flex flex-col gap-1">
@@ -51,7 +69,6 @@ export function MobileNavMenu({ links, children }: { links: NavItem[]; children:
             <Link
               key={link.href}
               href={link.href}
-              onClick={() => setOpen(false)}
               className="flex h-11 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               {link.label}
