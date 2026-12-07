@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { DownloadIcon, InboxIcon, SearchIcon } from "lucide-react";
-
 import { EmptyState } from "@/components/shared/empty-state";
 import { FilterForm } from "@/components/shared/filter-form";
 import { PageHeader } from "@/components/shared/page-header";
@@ -17,7 +16,6 @@ import { REGISTRATION_STATUS_LABEL } from "@/lib/labels";
 import { type Pagination, buildHref } from "@/lib/pagination";
 import { formatDateTime } from "@/lib/text";
 import { cn } from "@/lib/utils";
-
 const STATUS_TABS = [
   { value: "ALL", label: "Tất cả" },
   { value: "PENDING", label: REGISTRATION_STATUS_LABEL.PENDING },
@@ -31,7 +29,6 @@ type Props = {
   registrations: LecturerRegistration[];
   pagination: Pagination;
 };
-
 /** B3: bộ lọc qua URL, danh sách có thông tin liên hệ chỉ dành cho chủ đề tài. */
 export function LecturerRegistrationsView({ filters, topics, registrations, pagination }: Props) {
   const params = registrationFilterParams(filters);
@@ -48,7 +45,6 @@ export function LecturerRegistrationsView({ filters, topics, registrations, pagi
           </Button>
         ) : undefined}
       />
-
       <nav aria-label="Lọc theo trạng thái" className="flex flex-wrap gap-1.5">
         {STATUS_TABS.map((tab) => {
           const active = filters.status === tab.value;
@@ -67,7 +63,6 @@ export function LecturerRegistrationsView({ filters, topics, registrations, pagi
           );
         })}
       </nav>
-
       <div className="mt-4 flex flex-wrap items-end gap-3">
         <FilterForm pathname="/lecturer/registrations" className="flex flex-wrap items-end gap-3">
           {filters.status !== "ALL" ? <input type="hidden" name="status" value={filters.status} /> : null}
@@ -94,7 +89,6 @@ export function LecturerRegistrationsView({ filters, topics, registrations, pagi
         </FilterForm>
         <Button asChild variant="ghost"><Link href="/lecturer/registrations">Xóa bộ lọc</Link></Button>
       </div>
-
       {registrations.length === 0 ? (
         <div className="mt-6">
           <EmptyState
@@ -128,12 +122,25 @@ export function LecturerRegistrationsView({ filters, topics, registrations, pagi
                   <span className="text-muted-foreground">Đề tài: </span>
                   <Link href={`/lecturer/topics/${item.topic.id}/edit`} className="hover:text-link hover:underline">{item.topic.title}</Link>
                 </p>
-                {item.message ? <p className="user-text mt-3 rounded-md bg-muted px-3 py-2 text-sm">{item.message}</p> : null}
-                {item.lecturerNote ? (
-                  <p className="user-text mt-3 border-l-2 border-primary pl-3 text-sm">
-                    <span className="block text-xs text-muted-foreground">Phản hồi của bạn</span>
-                    {item.lecturerNote}
-                  </p>
+                {(item.message || item.lecturerNote) ? (
+                  <div className="mt-4 min-w-0 space-y-3 text-sm">
+                    {item.message ? (
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-muted-foreground">Lời nhắn của sinh viên</p>
+                        <p className="user-text mt-1 min-w-0 break-words leading-relaxed text-foreground">
+                          {item.message}
+                        </p>
+                      </div>
+                    ) : null}
+                    {item.lecturerNote ? (
+                      <div className={cn("min-w-0", item.message && "border-t border-border/60 pt-3")}>
+                        <p className="text-xs font-medium text-muted-foreground">Phản hồi của bạn</p>
+                        <p className="user-text mt-1 min-w-0 break-words leading-relaxed text-foreground">
+                          {item.lecturerNote}
+                        </p>
+                      </div>
+                    ) : null}
+                  </div>
                 ) : null}
               </div>
               <div className="flex items-center justify-between gap-3 md:flex-col md:items-end md:justify-start">
@@ -149,7 +156,6 @@ export function LecturerRegistrationsView({ filters, topics, registrations, pagi
           ))}
         </ul>
       )}
-
       <PaginationNav pagination={pagination} pathname="/lecturer/registrations" params={params} />
     </>
   );
