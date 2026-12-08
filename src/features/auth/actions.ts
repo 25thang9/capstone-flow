@@ -36,11 +36,25 @@ export async function signUpAction(_prev: ActionState, formData: FormData): Prom
   const parsed = signUpSchema.safeParse({
     name: String(formData.get("name") ?? ""),
     email: String(formData.get("email") ?? ""),
+    mssv: String(formData.get("mssv") ?? ""),
     password: String(formData.get("password") ?? ""),
     confirmPassword: String(formData.get("confirmPassword") ?? ""),
   });
   if (!parsed.success) return validationFailure(parsed.error, formData);
-  const { name, email, password } = parsed.data;
+  const { name, email, mssv, password } = parsed.data;
+
+  const existingStudent = await prisma.user.findUnique({
+    where: { mssv },
+    select: { id: true },
+  });
+  if (existingStudent) {
+    return {
+      status: "error",
+      message: "Mã số sinh viên này đã được đăng ký.",
+      fieldErrors: { mssv: ["Mã số sinh viên này đã được sử dụng cho một tài khoản khác."] },
+      values: { name, email, mssv },
+    };
+  }
 
   try {
     await auth.api.signUpEmail({ body: { name, email, password }, headers: await headers() });
@@ -52,11 +66,27 @@ export async function signUpAction(_prev: ActionState, formData: FormData): Prom
             status: "error",
             message: "Email này đã được đăng ký.",
             fieldErrors: { email: ["Email này đã được đăng ký. Hãy đăng nhập."] },
-            values: { name, email },
+            values: { name, email, mssv },
           }
         : failure("Không tạo được tài khoản. Vui lòng thử lại.", formData);
     }
     throw error;
+  }
+
+  try {
+    await prisma.user.update({
+      where: { email },
+      data: { mssv },
+      select: { id: true },
+    });
+  } catch {
+    await prisma.user.deleteMany({ where: { email } });
+    return {
+      status: "error",
+      message: "Không lưu được mã số sinh viên. Vui lòng thử lại.",
+      fieldErrors: { mssv: ["Mã số sinh viên chưa thể gắn với tài khoản."] },
+      values: { name, email, mssv },
+    };
   }
 
   redirect(safeRedirectPath(formData.get("next"), "/topics"));

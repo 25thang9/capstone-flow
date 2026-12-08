@@ -15,6 +15,10 @@ export const signUpSchema = z
   .object({
     name: z.string().trim().min(2, "Họ tên cần ít nhất 2 ký tự.").max(80, "Họ tên tối đa 80 ký tự."),
     email,
+    mssv: z
+      .string()
+      .trim()
+      .regex(/^\d{8}$/, "Mã số sinh viên gồm đúng 8 chữ số."),
     password: z
       .string()
       .min(8, "Mật khẩu cần ít nhất 8 ký tự.")
