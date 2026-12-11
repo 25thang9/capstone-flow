@@ -61,7 +61,7 @@ export default function AboutPage() {
               {ROLES.map((role) => (
                 <div key={role.name} className="grid gap-2 py-5 sm:grid-cols-[10rem_minmax(0,1fr)]">
                   <h3 className="font-sans text-base font-semibold">{role.name}</h3>
-                  <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
+                  <ul className="list-disc space-y-1 pl-5 text-muted-foreground marker:text-slate-400 dark:marker:text-slate-500">
                     {role.can.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -75,7 +75,7 @@ export default function AboutPage() {
             <h2 id="rules-heading" className="text-2xl font-semibold tracking-tight">
               Quy tắc đăng ký
             </h2>
-            <ul className="mt-4 max-w-prose list-disc space-y-2 pl-5">
+            <ul className="mt-4 max-w-prose list-disc space-y-2 pl-5 text-muted-foreground marker:text-slate-400 dark:marker:text-slate-500">
               <li>Gửi đăng ký chưa có nghĩa là được nhận. Giảng viên xem xét rồi phản hồi từng đăng ký.</li>
               <li>Mỗi đề tài có số sinh viên tối đa. Khi nhận đủ, đề tài tự đóng và không nhận đăng ký mới.</li>
               <li>Giảng viên chỉ thấy thông tin liên hệ của sinh viên đăng ký vào đề tài của chính mình.</li>
@@ -86,7 +86,7 @@ export default function AboutPage() {
             <h2 id="limits-heading" className="text-2xl font-semibold tracking-tight">
               Giới hạn hiện tại
             </h2>
-            <ul className="mt-4 max-w-prose list-disc space-y-2 pl-5 text-muted-foreground">
+            <ul className="mt-4 max-w-prose list-disc space-y-2 pl-5 text-muted-foreground marker:text-slate-400 dark:marker:text-slate-500">
               {LIMITS.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -109,10 +109,6 @@ export default function AboutPage() {
               </Button>
             </div>
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">
-            Sản phẩm học tập của môn Phát triển ứng dụng web (PHY10615), không phải hệ thống chính thức của
-            Trường hay Khoa.
-          </p>
         </aside>
       </div>
     </div>
