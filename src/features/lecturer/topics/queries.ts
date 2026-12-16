@@ -7,7 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { lecturerTopicWhere, type LecturerTopicFilters } from "./filters";
 
 /**
- * Chuyển từ listMyTopics trong B3. Chỉ đọc đề tài của giảng viên trong session;
+ * Chỉ đọc đề tài của giảng viên trong session;
  * không nhận lecturerId từ URL hay từ client.
  */
 export async function listMyTopics(filters: LecturerTopicFilters, pageSize = 10) {

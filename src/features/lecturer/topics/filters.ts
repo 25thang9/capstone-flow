@@ -1,7 +1,7 @@
 import type { Prisma } from "@/generated/prisma/client";
 import { parsePage } from "@/lib/pagination";
 
-/** Bộ lọc danh sách đề tài riêng của giảng viên, dựa trên logic B3. */
+/** Bộ lọc danh sách đề tài thuộc giảng viên, chuẩn hóa tham số URL. */
 export type SearchParams = Record<string, string | string[] | undefined>;
 export type LecturerTopicStatus = "ALL" | "OPEN" | "CLOSED";
 export type LecturerTopicFilters = { q: string; status: LecturerTopicStatus; page: number };

@@ -20,7 +20,7 @@ const valid = {
 };
 
 describe("tạo đề tài giảng viên – schema PR3", () => {
-  it("chuẩn hóa dữ liệu hợp lệ như B3", () => {
+  it("chuẩn hóa dữ liệu hợp lệ", () => {
     const result = topicSchema.parse(valid);
     expect(result.maxStudents).toBe(3);
     expect(result.objectives).toBeNull();

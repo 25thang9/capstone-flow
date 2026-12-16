@@ -29,7 +29,7 @@ type Props = {
   registrations: LecturerRegistration[];
   pagination: Pagination;
 };
-/** B3: bộ lọc qua URL, danh sách có thông tin liên hệ chỉ dành cho chủ đề tài. */
+/** Bộ lọc qua URL; thông tin liên hệ chỉ hiển thị cho giảng viên sở hữu đề tài. */
 export function LecturerRegistrationsView({ filters, topics, registrations, pagination }: Props) {
   const params = registrationFilterParams(filters);
   return (

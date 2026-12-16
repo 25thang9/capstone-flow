@@ -14,7 +14,7 @@ function shorten(title: string, max = 25) {
   return title.length > max ? `${title.slice(0, max - 1)}…` : title;
 }
 
-/** Biểu đồ như B3; bảng sr-only bảo đảm số liệu vẫn đọc được bằng screen reader. */
+/** Biểu đồ số lượng đăng ký theo đề tài; bảng sr-only bảo đảm số liệu vẫn đọc được bằng screen reader. */
 export function LecturerRegistrationChart({ data }: { data: RegistrationChartRow[] }) {
   return (
     <>

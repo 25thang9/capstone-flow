@@ -5,7 +5,7 @@ import {
   parseLecturerTopicFilters,
 } from "@/features/lecturer/topics/filters";
 
-describe("bộ lọc danh sách đề tài giảng viên theo B3", () => {
+describe("bộ lọc danh sách đề tài giảng viên", () => {
   it("chỉ nhận trạng thái hợp lệ, cắt từ khóa 100 ký tự", () => {
     expect(parseLecturerTopicFilters({ status: "INVALID", q: "  AI  " })).toEqual({ q: "AI", status: "ALL", page: 1 });
     expect(parseLecturerTopicFilters({ status: "closed", q: "x".repeat(120) }).q).toHaveLength(100);
