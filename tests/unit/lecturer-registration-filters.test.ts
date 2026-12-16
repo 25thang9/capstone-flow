@@ -20,4 +20,13 @@ describe("PR5: bộ lọc đăng ký giảng viên", () => {
     expect(registrationFilterParams({ q: "An", status: "ACCEPTED", topicId: "t1", page: 2 }))
       .toEqual({ q: "An", status: "ACCEPTED", topic: "t1", page: 2 });
   });
+  it("chỉ đọc giá trị đầu tiên của các tham số URL dạng mảng", () => {
+    expect(parseRegistrationFilters({ q: ["  SV012  ", "SV999"], status: ["accepted", "REJECTED"], topic: ["abc123", "xyz"] }))
+      .toEqual({ q: "SV012", status: "ACCEPTED", topicId: "abc123", page: 1 });
+  });
+  it("tạo URL phân trang mới mà vẫn giữ bộ lọc đăng ký", () => {
+    const filters = parseRegistrationFilters({ q: "robot", status: "REJECTED", topic: "abc123", page: "2" });
+    expect(registrationFilterParams(filters, 3))
+      .toEqual({ q: "robot", status: "REJECTED", topic: "abc123", page: 3 });
+  });
 });

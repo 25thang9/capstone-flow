@@ -28,4 +28,16 @@ describe("bộ lọc danh sách đề tài giảng viên", () => {
     expect(lecturerTopicFilterParams(filters, 3)).toEqual({ q: "robot", status: "CLOSED", page: 3 });
     expect(lecturerTopicFilterParams(parseLecturerTopicFilters({})).status).toBe("");
   });
+  it("chỉ sử dụng giá trị đầu tiên khi URL có nhiều tham số cùng tên", () => {
+    expect(parseLecturerTopicFilters({ q: ["  cảm biến ", "không dùng"], status: ["open", "CLOSED"] }))
+      .toEqual({ q: "cảm biến", status: "OPEN", page: 1 });
+  });
+  it("không thêm điều kiện tìm kiếm khi dùng bộ lọc mặc định", () => {
+    expect(lecturerTopicWhere("lecturer-1", parseLecturerTopicFilters({})))
+      .toEqual({ lecturerId: "lecturer-1" });
+  });
+  it("chỉ lọc đề tài đã đóng khi không có từ khóa", () => {
+    expect(lecturerTopicWhere("lecturer-2", parseLecturerTopicFilters({ status: "CLOSED" })))
+      .toEqual({ lecturerId: "lecturer-2", status: "CLOSED" });
+  });
 });

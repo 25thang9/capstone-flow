@@ -1,10 +1,5 @@
-import type { RegistrationStatus, TopicStatus } from "@/generated/prisma/enums";
+import type { RegistrationStatus } from "@/generated/prisma/enums";
 import type { Availability } from "@/features/registrations/rules";
-
-export const TOPIC_STATUS_LABEL: Record<TopicStatus, string> = {
-  OPEN: "Đang nhận",
-  CLOSED: "Đã đóng",
-};
 
 export const AVAILABILITY_LABEL: Record<Availability, string> = {
   OPEN: "Đang nhận",
